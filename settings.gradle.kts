@@ -43,8 +43,4 @@ include(":composeApp")
 
 include(":di")
 
-include(":client")
-
-include(":server")
-
 include(":shared")

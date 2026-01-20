@@ -1,50 +1,33 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
+To repro `./gradlew :composeApp:clean :composeApp:iosSimulatorArm64Test`
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-    - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-    - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-      For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-      the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-      Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-      folder is the appropriate location.
+**Warning with 0.9.4**
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+```
+i: <metro_app:di> @ /Users/asapha/dev/trash/metro-issue-impl/di/src/iosMain/kotlin/org/example/metro_app/graph.ios.kt:7:1: Abstract function 'bindsAsHttpClient' is not implemented in non-abstract class 'Impl'
+```
 
-### Build and Run Android Application
+**Error with 0.10.0**
 
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
+```
+e: file:///Users/asapha/dev/trash/metro-issue-impl/di/src/iosMain/kotlin/org/example/metro_app/graph.ios.kt:7:54 [Metro/MissingBinding] Cannot find an @Inject constructor or @Provides-annotated function/property for: org.example.metro_app.HttpClientImpl
 
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
+    org.example.metro_app.HttpClientImpl is injected at
+        [org.example.metro_app.IosAppGraph] org.example.metro_app.HttpClientImpl.MetroContributionToAppScope.bindsAsHttpClient(…, instance)
+    org.example.metro_app.HttpClient is requested at
+Mirror/create function parameter type mismatch:
+  - Source:         org.example.metro_app.HttpClientImpl.MetroFactory.mirrorFunction
+  - Mirror param:   org.example.metro_app.HttpClientImpl.MetroFactory
+  - create() param: org.example.metro_app.Engine
 
-### Build and Run Desktop (JVM) Application
+This is a known bug in the Kotlin compiler, follow https://github.com/ZacSweers/metro/issues/1556
 
-To build and run the development version of the desktop app, use the run configuration from the run widget
-in your IDE’s toolbar or run it directly from the terminal:
+(context)
+Encountered while processing declaration 'org.example.metro_app.HttpClientImpl.MetroFactory.mirrorFunction' (no source location available)
 
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:run
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:run
-  ```
 
-### Build and Run iOS Application
+        [org.example.metro_app.IosAppGraph] org.example.metro_app.IosAppGraph.httpClient
 
-To build and run the development version of the iOS app, use the run configuration from the run widget
-in your IDE’s toolbar or open the [/iosApp](./iosApp) directory in Xcode and run it from there.
-
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+Similar bindings:
+  - HttpClient (Supertype). Type: Alias.
+  - HttpClientImpl (Contributed by 'org.example.metro_app.HttpClientImpl' but that class is internal to its module and its module is not a friend module to this one.)
+```

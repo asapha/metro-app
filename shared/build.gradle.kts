@@ -14,8 +14,7 @@ plugins {
 
 metro {
   generateContributionHintsInFir.set(true)
-  //  enableTopLevelFunctionInjection.set(false)
-  //  reportsDestination.set(project.layout.buildDirectory.dir(("metro-reports")))
+  // reportsDestination.set(project.layout.buildDirectory.dir(("metro-reports")))
 }
 
 kotlin {

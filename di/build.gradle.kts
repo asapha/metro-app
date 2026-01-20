@@ -14,7 +14,7 @@ plugins {
 metro {
   generateContributionHintsInFir.set(true)
   debug.set(true)
-  //  reportsDestination.set(project.layout.buildDirectory.dir(("metro-reports")))
+  // reportsDestination.set(project.layout.buildDirectory.dir(("metro-reports")))
 }
 
 kotlin {
@@ -36,8 +36,6 @@ kotlin {
     }
     commonMain.dependencies {
       implementation(project(":shared"))
-      implementation(project(":client"))
-      implementation(project(":server"))
 
       implementation(compose.runtime)
       implementation(compose.foundation)
