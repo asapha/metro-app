@@ -5,7 +5,7 @@ import platform.UIKit.UIViewController
 
 fun MainViewController(): UIViewController {
   val appGraph = createIosAppGraph()
-  appGraph.httpClient
+//  appGraph.httpClient
 
   return ComposeUIViewController { App() }
 }

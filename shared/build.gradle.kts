@@ -1,8 +1,9 @@
-@file:OptIn(DelicateMetroGradleApi::class)
+@file:OptIn(DelicateMetroGradleApi::class, ExperimentalKotlinGradlePluginApi::class)
 @file:Suppress("DEPRECATION")
 
 import dev.zacsweers.metro.gradle.DelicateMetroGradleApi
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+  import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
   alias(libs.plugins.kotlinMultiplatform)
@@ -10,22 +11,32 @@ plugins {
   alias(libs.plugins.composeMultiplatform)
   alias(libs.plugins.composeCompiler)
   alias(libs.plugins.metro)
+  alias(libs.plugins.kotlinPowerAssert)
+}
+
+powerAssert {
+  functions.addAll("kotlin.require")
+  includedSourceSets.addAll("jvmTest", "jvmMain")
 }
 
 metro {
   generateContributionHintsInFir.set(true)
-  // reportsDestination.set(project.layout.buildDirectory.dir(("metro-reports")))
+  //  reportsDestination.set(project.layout.buildDirectory.dir(("metro-reports")))
 }
 
 kotlin {
+  compilerOptions {
+    val powerAssertPluginId = "org.jetbrains.kotlin.powerassert"
+    val metroPluginId = "dev.zacsweers.metro.compiler"
+
+    freeCompilerArgs.addAll("-Xcompiler-plugin-order=$powerAssertPluginId>$metroPluginId")
+    freeCompilerArgs.addAll("-Xcompiler-plugin-order=$metroPluginId>$powerAssertPluginId")
+  }
+
   androidTarget { compilerOptions { jvmTarget.set(JvmTarget.JVM_11) } }
 
-  listOf(iosArm64(), iosSimulatorArm64()).forEach { iosTarget ->
-    iosTarget.binaries.framework {
-      baseName = "ComposeApp"
-      isStatic = true
-    }
-  }
+  iosArm64()
+  iosSimulatorArm64()
 
   jvm()
 
