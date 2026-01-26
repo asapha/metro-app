@@ -5,8 +5,6 @@ import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.createGraph
 
 @DependencyGraph(AppScope::class)
-interface IosAppGraph {
-  val myInterface: MyInterface
-}
+interface IosAppGraph
 
 fun createJvmAppGraph(): IosAppGraph = createGraph()
